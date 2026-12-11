@@ -58,7 +58,7 @@ if [ -n "$DEBUG_TV" ]; then # a real device: the normal TV build with web inspec
   exit 0
 fi
 rm -f PashaFlixMix*.apk
-pack tv AndroidManifest.xml PashaFlixMix-TV-v$VERSION_NAME.apk
-pack android build/AndroidManifest-android.xml PashaFlixMix-Android-v$VERSION_NAME.apk
+pack tv AndroidManifest.xml PashaFlixMix-Kellerkino-TV-v$VERSION_NAME.apk
+pack android build/AndroidManifest-android.xml PashaFlixMix-Kellerkino-Android-v$VERSION_NAME.apk
 # One installable package for both phone and TV launchers. The native WARP helper includes ARM64 and ARMv7 libraries.
-pack universal AndroidManifest.xml PashaFlixMix-Universal-v$VERSION_NAME.apk
+pack universal AndroidManifest.xml PashaFlixMix-Kellerkino-Universal-v$VERSION_NAME.apk
