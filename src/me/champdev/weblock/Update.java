@@ -82,7 +82,7 @@ final class Update {
                 notes.append(notes.length() == 0 ? "" : "\n\n").append(v).append('\n').append(x.optString("body").trim());
             }
             if (r == null) return false;
-            String want = App.flavor.equals("android") ? "-Android-" : "-TV-", apk = "";
+            String want = "-Universal-", apk = "";
             JSONArray assets = r.getJSONArray("assets");
             for (int i = 0; i < assets.length() && apk.isEmpty(); i++) {
                 JSONObject a = assets.getJSONObject(i);
