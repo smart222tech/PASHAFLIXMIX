@@ -1,68 +1,47 @@
-<p align="center">
-  <img src="docs/banner.png" alt="AnantPlay" width="560">
-</p>
+# PASHXXX
 
-<p align="center">
-  <b>Any streaming site, a real player.</b><br>
-  A TV-first Android app that opens the sites you choose, finds the video they play, and plays it in a native player.
-</p>
+PASHXXX is a branded build of the AnantPlay TV-first Android browser and native media-player project.
 
-<p align="center">
-  <a href="https://github.com/AnantPlay/android/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/AnantPlay/android?color=ff3b5c"></a>
-  <a href="https://github.com/AnantPlay/android/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/AnantPlay/android/build.yml?branch=main"></a>
-  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B-3ddc84">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
-</p>
+## Included websites
 
-<p align="center">
-  <a href="https://github.com/AnantPlay/android/releases/latest">Download</a> ·
-  <a href="https://anantplay.github.io/android/">Documentation</a> ·
-  <a href="https://anantplay.github.io/android/guide.html">User guide</a> ·
-  <a href="https://buymeacoffee.com/rohit267">Support</a>
-</p>
+The first launch automatically adds these seven sites to Favorites:
 
-<p align="center">
-  <img src="docs/screenshots/player.jpg" alt="AnantPlayer" width="760">
-</p>
+- Pornhub — https://www.pornhub.com/
+- XVideos — https://www.xvideos.com/
+- xHamster — https://xhamster.com/
+- XNXX — https://www.xnxx.com/
+- RedTube — https://www.redtube.com/
+- YouPorn — https://www.youporn.com/
+- Tube8 — https://www.tube8.com/
 
-## What it does
+The sites open inside the app's existing browser. Their own pages, age prompts, cookies, logins, and video playback remain controlled by each website. The app does not bypass age checks, logins, paywalls, DRM, regional restrictions, or other site controls.
 
-- Plays the stream a site starts in a hardware-accelerated player, with the site's servers, qualities, episodes and Sub / Dub as player buttons
-- Works with a TV remote and with touch; blocks ads and pop-ups
-- Resumes where you stopped on any site, skips intros, finds subtitles in any language
-- Downloads movies and episodes (HLS and DASH) as seekable MP4 files
-- Casts from the phone to a TV (AnantPlay, Chromecast or DLNA); the phone becomes the remote
-- IPTV from playlists, Xtream Codes or Stalker portals you add
-- Optional in-app Cloudflare WARP, no VPN permission, no root
-- Ships with no sites or channels: you add sources in *Settings, Sources*. No account, no analytics
+## App capabilities
 
-Everything else is in the [user guide](https://anantplay.github.io/android/guide.html).
-
-## Install
-
-From [Releases](https://github.com/AnantPlay/android/releases/latest): `AnantPlay-TV-vX.Y.Z.apk` for Android TV, Google TV, Fire TV and boxes, `AnantPlay-Android-vX.Y.Z.apk` for phones and tablets. Android 8.0 or newer. The app updates itself.
-
-**Fire TV:** turn on developer options (*Settings → My Fire TV → About*, press the device name 7 times), install **Downloader**, allow it under *Developer options → Install unknown apps*, then enter the code **`6664733`**.
-
-Every APK is built from this repository by GitHub Actions; check yours against `SHA256SUMS.txt` in the release.
+- Full in-app website browser with address bar, tabs/history and remote-friendly cursor.
+- Existing native video-player handoff and playback controls where a site exposes a compatible stream.
+- Existing pop-up/ad blocking, downloads, subtitles and casting features.
+- Separate Android TV / Fire TV and Android phone builds.
+- The seven websites are seeded into Favorites once on first launch. Users can remove or add favorites later.
 
 ## Build
 
+Requirements: JDK 17+, Android SDK platform 34, Android build-tools 35.0.0, Go and Android NDK for the WARP helper.
+
 ```sh
-warp/build.sh   # WARP helper (Go, Android NDK)
-./build.sh      # Android SDK 34, JDK 17+
+warp/build.sh
+./build.sh
 ```
 
-Details in the [build guide](https://anantplay.github.io/android/build.html).
+GitHub Actions builds two artifacts:
 
-## Support
+- `PASHXXX-TV-v2.23.1.apk` — Fire TV / Android TV
+- `PASHXXX-Android-v2.23.1.apk` — Android phones and tablets
 
-AnantPlay is free and made in spare time. If it is useful to you: [Buy me a coffee](https://buymeacoffee.com/rohit267) or [PayPal](https://paypal.me/champdev).
+## Important
 
-## Legal
+A successful APK build confirms compilation and package verification, not that every third-party website or video works on every network/device. Test the sites on the target Fire TV and phone. Availability, age confirmation and playback behavior are subject to each website and local law.
 
-AnantPlay is a browser and a media player. It hosts no video and ships no list of streams; the sources you add and what they serve belong to third parties, and what you watch is your responsibility. Components and data sources are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+## Upstream
 
-## License
-
-[MIT](LICENSE)
+This repository is based on [AnantPlay](https://github.com/AnantPlay/android). See [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE](LICENSE) for upstream and dependency notices.
