@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main, 'feature/pasha-minimal-player', 'feature/universal-apk']
+    branches: [main, 'feature/pasha-minimal-player', 'feature/universal-apk', 'feature/kellerkino-edition']
   pull_request:
   workflow_dispatch:
 
@@ -57,7 +57,7 @@ jobs:
           done
           # The universal package must contain both ARM ABIs used by Fire TV and Android devices.
           for abi in arm64-v8a armeabi-v7a; do
-            unzip -Z1 PashaFlixMix-Universal-v*.apk | grep -q "^lib/$abi/libwarp.so$" || { echo "Missing native library for $abi"; exit 1; }
+            unzip -Z1 PashaFlixMix-Kellerkino-Universal-v*.apk | grep -q "^lib/$abi/libwarp.so$" || { echo "Missing native library for $abi"; exit 1; }
           done
 
       - uses: actions/upload-artifact@v4
