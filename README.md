@@ -33,10 +33,9 @@ warp/build.sh
 ./build.sh
 ```
 
-GitHub Actions builds two artifacts:
+GitHub Actions builds one universal artifact:
 
-- `PASHXXX-TV-v2.23.1.apk` — Fire TV / Android TV
-- `PASHXXX-Android-v2.23.1.apk` — Android phones and tablets
+- `PASHXXX-Universal-v2.23.2.apk` — the same APK for Fire TV / Android TV and Android phones / tablets.
 
 ## Important
 
