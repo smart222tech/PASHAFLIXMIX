@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds TV, Android-phone and Universal PashaFlixMix APKs with plain SDK tools (no Gradle).
+# Builds one universal PASHXXX APK for Android phones and Android TV / Fire TV.
 # Needs: an Android SDK (platform 34 + build-tools), a JDK 17+, and the WARP helper built once with warp/build.sh (needs Go).
 # Env: ANDROID_HOME, VERSION_NAME, VERSION_CODE, TEST_EXPORT=1 (emulator test build), DEBUG_TV=1 (TV build with web inspection, for a real TV).
 # TV: Android TV launcher + banner, remote navigation with the cursor on by default.  Android: phone/tablet launcher, touch.
@@ -8,8 +8,8 @@ SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 BT=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)   # newest build-tools installed
 JAR=$SDK/platforms/android-34/android.jar
 LIBS=$(ls libs/*.jar | tr '\n' ':')
-VERSION_CODE=${VERSION_CODE:-22300}
-VERSION_NAME=${VERSION_NAME:-2.23.0}   # CI overrides both from the release tag
+VERSION_CODE=${VERSION_CODE:-22303}
+VERSION_NAME=${VERSION_NAME:-2.23.3}   # CI overrides both from the release tag
 VERSION="--version-code $VERSION_CODE --version-name $VERSION_NAME"
 cd "$(dirname "$0")"
 scripts/fetch-assets.sh   # ad blocklist (kept out of the repository)
@@ -57,8 +57,6 @@ if [ -n "$DEBUG_TV" ]; then # a real device: the normal TV build with web inspec
   pack tv build/AndroidManifest-debug.xml PashaFlixMix-TV-debug.apk
   exit 0
 fi
-rm -f PashaFlixMix*.apk
-pack tv AndroidManifest.xml PashaFlixMix-Kellerkino-TV-v$VERSION_NAME.apk
-pack android build/AndroidManifest-android.xml PashaFlixMix-Kellerkino-Android-v$VERSION_NAME.apk
+rm -f PASHXXX*.apk PashaFlixMix*.apk
 # One installable package for both phone and TV launchers. The native WARP helper includes ARM64 and ARMv7 libraries.
-pack universal AndroidManifest.xml PashaFlixMix-Kellerkino-Universal-v$VERSION_NAME.apk
+pack universal AndroidManifest.xml PASHXXX-Universal-v$VERSION_NAME.apk
