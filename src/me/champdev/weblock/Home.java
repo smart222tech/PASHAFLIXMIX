@@ -77,10 +77,13 @@ public class Home extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        // Kellerkino Edition: seed the site once, without overwriting any saved websites.
-        if (!App.prefs.getBoolean("kellerkinoEditionSeeded", false)) {
-            if (!Sites.isFavorite("https://kellerkino.com")) Sites.addCustom("https://kellerkino.com");
-            App.prefs.edit().putBoolean("kellerkinoEditionSeeded", true).apply();
+        // PASHXXX: remove the Kellerkino shortcut from existing installs as well as fresh installs.
+        if (!App.prefs.getBoolean("pashxxxKellerkinoRemoved", false)) {
+            for (Sites.Site site : Sites.favorites()) {
+                String host = Sites.hostOf(site.url);
+                if (host.equals("kellerkino.com")) Sites.toggleFavorite(site);
+            }
+            App.prefs.edit().putBoolean("pashxxxKellerkinoRemoved", true).apply();
         }
         // PASHXXX: add the seven requested websites once, preserving Kellerkino and any user-saved pages.
         if (!App.prefs.getBoolean("pashxxxSitesSeeded", false)) {
