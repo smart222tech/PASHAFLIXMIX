@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main, 'feature/pasha-minimal-player', 'feature/universal-apk', 'feature/kellerkino-edition']
+    branches: [main, 'feature/pasha-minimal-player', 'feature/universal-apk', 'feature/kellerkino-edition', 'pashxxx/kellerkino-stable-base']
   pull_request:
   workflow_dispatch:
 
@@ -35,7 +35,7 @@ jobs:
       - name: Build the WARP helper
         run: warp/build.sh
 
-      # With the key stored as secrets the APKs are signed with the project key; without them (forks, pull requests)
+      # With the key stored as secrets the APK is signed with the project key; without them (forks, pull requests)
       # build.sh makes a throw-away key, fine for checking that it builds
       - name: Signing key
         env:
@@ -50,18 +50,18 @@ jobs:
       - name: Build
         run: ./build.sh
 
-      - name: Check the APKs
+      - name: Check the universal APK
         run: |
-          for f in PashaFlixMix-*.apk; do
+          for f in PASHXXX-Universal-*.apk; do
             "$ANDROID_HOME"/build-tools/35.0.0/apksigner verify --print-certs "$f" | grep -E "Signer #1 certificate (DN|SHA-256)"
           done
           # The universal package must contain both ARM ABIs used by Fire TV and Android devices.
           for abi in arm64-v8a armeabi-v7a; do
-            unzip -Z1 PashaFlixMix-Kellerkino-Universal-v*.apk | grep -q "^lib/$abi/libwarp.so$" || { echo "Missing native library for $abi"; exit 1; }
+            unzip -Z1 PASHXXX-Universal-v*.apk | grep -q "^lib/$abi/libwarp.so$" || { echo "Missing native library for $abi"; exit 1; }
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apks
-          path: PashaFlixMix-*.apk
+          name: PASHXXX-universal-apk
+          path: PASHXXX-Universal-v*.apk
           if-no-files-found: error
