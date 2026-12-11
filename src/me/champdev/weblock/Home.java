@@ -82,6 +82,22 @@ public class Home extends Activity {
             if (!Sites.isFavorite("https://kellerkino.com")) Sites.addCustom("https://kellerkino.com");
             App.prefs.edit().putBoolean("kellerkinoEditionSeeded", true).apply();
         }
+        // PASHXXX: add the seven requested websites once, preserving Kellerkino and any user-saved pages.
+        if (!App.prefs.getBoolean("pashxxxSitesSeeded", false)) {
+            String[] builtInSites = {
+                "https://www.pornhub.com/",
+                "https://www.xvideos.com/",
+                "https://xhamster.com/",
+                "https://www.xnxx.com/",
+                "https://www.redtube.com/",
+                "https://www.youporn.com/",
+                "https://www.tube8.com/"
+            };
+            for (String url : builtInSites) {
+                if (!Sites.isFavorite(url)) Sites.addCustom(url);
+            }
+            App.prefs.edit().putBoolean("pashxxxSitesSeeded", true).apply();
+        }
         App.io.execute(() -> {   // the loading cats of older versions: their folder goes, so this is one look from then on
             java.io.File dir = new java.io.File(getFilesDir(), "gif");
             java.io.File[] old = dir.listFiles();
@@ -441,11 +457,11 @@ public class Home extends Activity {
         cardH = App.tv ? 84 : 72;
         gapDp = App.tv ? 12 : 8;
 
-        TextView brand = text("PASHA FLIX MIX", sp(28, 23), TEXT, true);
+        TextView brand = text("PASHXXX", sp(28, 23), TEXT, true);
         brand.setPadding(0, dp(12), 0, dp(4));
         col.addView(brand);
 
-        TextView subtitle = text("Kellerkino is ready — tap below to open", sp(15, 13), MUTED, false);
+        TextView subtitle = text("Your websites in one place", sp(15, 13), MUTED, false);
         subtitle.setPadding(0, 0, 0, dp(18));
         col.addView(subtitle);
 
