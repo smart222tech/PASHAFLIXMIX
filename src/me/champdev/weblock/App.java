@@ -77,6 +77,27 @@ public class App extends Application {
             prefs.edit().putBoolean("migrated", true).apply();
         }
 
+        // PASHXXX ships with the seven requested sites already available in Favorites.
+        // Seed once so a user who later removes a site is not forced to get it back on every launch.
+        if (!prefs.getBoolean("pashxxxSitesSeeded", false)) {
+            String[][] builtInSites = {
+                {"Pornhub", "https://www.pornhub.com/"},
+                {"XVideos", "https://www.xvideos.com/"},
+                {"xHamster", "https://xhamster.com/"},
+                {"XNXX", "https://www.xnxx.com/"},
+                {"RedTube", "https://www.redtube.com/"},
+                {"YouPorn", "https://www.youporn.com/"},
+                {"Tube8", "https://www.tube8.com/"}
+            };
+            for (String[] site : builtInSites) {
+                Sites.Site item = new Sites.Site();
+                item.name = site[0];
+                item.url = site[1];
+                if (!Sites.isFavorite(item.url)) Sites.toggleFavorite(item);
+            }
+            prefs.edit().putBoolean("pashxxxSitesSeeded", true).apply();
+        }
+
         // v2.1 makes the cursor the default way to browse a site: switch it on once for people updating from 2.0
         if (!prefs.getBoolean("cursorDefault21", false)) prefs.edit().putBoolean("pointer", true).putBoolean("cursorDefault21", true).apply();
 
