@@ -77,6 +77,11 @@ public class Home extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        // Kellerkino Edition: seed the site once, without overwriting any saved websites.
+        if (!App.prefs.getBoolean("kellerkinoEditionSeeded", false)) {
+            if (!Sites.isFavorite("https://kellerkino.com")) Sites.addCustom("https://kellerkino.com");
+            App.prefs.edit().putBoolean("kellerkinoEditionSeeded", true).apply();
+        }
         App.io.execute(() -> {   // the loading cats of older versions: their folder goes, so this is one look from then on
             java.io.File dir = new java.io.File(getFilesDir(), "gif");
             java.io.File[] old = dir.listFiles();
@@ -440,7 +445,7 @@ public class Home extends Activity {
         brand.setPadding(0, dp(12), 0, dp(4));
         col.addView(brand);
 
-        TextView subtitle = text("Your streaming websites in one place", sp(15, 13), MUTED, false);
+        TextView subtitle = text("Kellerkino is ready — tap below to open", sp(15, 13), MUTED, false);
         subtitle.setPadding(0, 0, 0, dp(18));
         col.addView(subtitle);
 
