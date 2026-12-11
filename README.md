@@ -1,11 +1,11 @@
-# PASHA FLIX MIX
+# PASHA FLIX MIX — KELLERKINO EDITION
 
 A minimal Android / Android TV / Fire TV browser-to-player app.
 
 ## What this fork keeps
 
-- A home screen with only user-added streaming websites.
-- Add a website by entering its URL; saved websites remain on the home screen.
+- Kellerkino (`https://kellerkino.com`) is added to the home screen automatically on first launch.
+- Existing saved websites are preserved; users can still add more websites manually.
 - An embedded WebView browser with the upstream ad and pop-up blocking implementation.
 - TV remote pointer / air-mouse navigation and touchscreen support.
 - Automatic stream detection and hand-off to the built-in native video player.
@@ -17,11 +17,11 @@ The catalog, IPTV, sports, downloads, casting, VPN/WARP startup, source director
 
 ## Build
 
-GitHub Actions builds three APKs whenever changes are pushed to `main`, `feature/pasha-minimal-player` or `feature/universal-apk`, and for pull requests.
+GitHub Actions builds three Kellerkino Edition APKs when changes are pushed to `feature/kellerkino-edition`, and for pull requests.
 
-- `PashaFlixMix-Android-v*.apk` — phone/tablet launcher.
-- `PashaFlixMix-TV-v*.apk` — Android TV / Fire TV launcher.
-- `PashaFlixMix-Universal-v*.apk` — one APK with both phone and TV launchers, containing ARM64 (`arm64-v8a`) and ARMv7 (`armeabi-v7a`) native libraries.
+- `PashaFlixMix-Kellerkino-Android-v*.apk` — phone/tablet launcher.
+- `PashaFlixMix-Kellerkino-TV-v*.apk` — Android TV / Fire TV launcher.
+- `PashaFlixMix-Kellerkino-Universal-v*.apk` — one APK with both phone and TV launchers, containing ARM64 (`arm64-v8a`) and ARMv7 (`armeabi-v7a`) native libraries.
 
 After a successful run, download the `apks` artifact from the run's **Artifacts** section. The universal build is intended for ARM-based Android phones and Fire TV devices; it does not add x86 emulator support.
 
