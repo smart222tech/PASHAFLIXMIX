@@ -50,14 +50,14 @@ jobs:
       - name: Build
         run: ./build.sh
 
-      - name: Check the APKs
+      - name: Check the universal APK
         run: |
-          for f in PASHXXX-*.apk; do
+          for f in PASHXXX-Universal-*.apk; do
             "$ANDROID_HOME"/build-tools/35.0.0/apksigner verify --print-certs "$f" | grep -E "Signer #1 certificate (DN|SHA-256)"
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apks
-          path: PASHXXX-*.apk
+          name: PASHXXX-universal-apk
+          path: PASHXXX-Universal-*.apk
           if-no-files-found: error
