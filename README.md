@@ -1,37 +1,49 @@
-# PASHA FLIX MIX — KELLERKINO EDITION
+# PASHXXX
 
-A minimal Android / Android TV / Fire TV browser-to-player app.
+A minimal Android / Android TV / Fire TV browser-to-player app based on the working Kellerkino Edition.
 
-## What this fork keeps
+## Built-in websites
 
-- Kellerkino (`https://kellerkino.com`) is added to the home screen automatically on first launch.
-- Existing saved websites are preserved; users can still add more websites manually.
-- An embedded WebView browser with the upstream ad and pop-up blocking implementation.
+The first launch keeps Kellerkino and adds these seven sites to the home screen automatically:
+
+- Kellerkino — https://kellerkino.com
+- Pornhub — https://www.pornhub.com/
+- XVideos — https://www.xvideos.com/
+- xHamster — https://xhamster.com/
+- XNXX — https://www.xnxx.com/
+- RedTube — https://www.redtube.com/
+- YouPorn — https://www.youporn.com/
+- Tube8 — https://www.tube8.com/
+
+Existing saved websites are preserved. Users can still add and remove websites manually.
+
+## App capabilities
+
+- Existing embedded WebView browser with the upstream ad and pop-up blocking implementation.
 - TV remote pointer / air-mouse navigation and touchscreen support.
-- Automatic stream detection and hand-off to the built-in native video player.
-- Full-screen playback using the upstream Media3-based player.
+- Automatic stream detection and hand-off to the built-in native Media3 video player.
+- Full-screen playback.
+- One universal APK for Android phones, Android TV and Fire TV; the app selects phone or TV layout based on the device.
 
-## What this fork hides or disables
-
-The catalog, IPTV, sports, downloads, casting, VPN/WARP startup, source directories, account-like extras and general settings are not part of the minimal home experience. The underlying upstream code is retained where needed by the browser and native player.
+The seven new websites and Kellerkino are opened as normal websites inside the existing browser. Their own cookies, age prompts, logins, and playback rules remain controlled by the websites. The app does not bypass age checks, logins, paywalls, DRM, regional restrictions, or other site controls.
 
 ## Build
 
-GitHub Actions builds three Kellerkino Edition APKs when changes are pushed to `feature/kellerkino-edition`, and for pull requests.
+GitHub Actions builds one artifact:
 
-- `PashaFlixMix-Kellerkino-Android-v*.apk` — phone/tablet launcher.
-- `PashaFlixMix-Kellerkino-TV-v*.apk` — Android TV / Fire TV launcher.
-- `PashaFlixMix-Kellerkino-Universal-v*.apk` — one APK with both phone and TV launchers, containing ARM64 (`arm64-v8a`) and ARMv7 (`armeabi-v7a`) native libraries.
+- `PASHXXX-Universal-v2.23.3.apk` — universal APK for Android phones and Android TV / Fire TV.
 
-After a successful run, download the `apks` artifact from the run's **Artifacts** section. The universal build is intended for ARM-based Android phones and Fire TV devices; it does not add x86 emulator support.
+The universal APK includes ARM64 (`arm64-v8a`) and ARMv7 (`armeabi-v7a`) native libraries.
 
-The build uses the Android SDK, JDK 17 and the included WARP helper build required by retained upstream networking classes.
+After a successful run, download the `PASHXXX-universal-apk` artifact from the run's **Artifacts** section.
+
+The build uses Android SDK platform 34, JDK 17 and the included WARP helper build required by retained upstream networking classes.
 
 ## Notes
 
-This app is a browser and media player. It does not host, supply or endorse third-party video sources. Users are responsible for the websites they choose to visit and for complying with applicable law and each site's terms.
+A successful build verifies compilation, package structure, native ABIs and APK signature. It does not by itself prove that every third-party website or video works on every network or device.
 
-The browser's ad filtering is based on domain blocklists and browser-side protections. No blocker can guarantee removal of every advertisement or pop-up on every website. Some websites use DRM, encrypted streams or custom playback systems that may not be available to the native player.
+Users are responsible for the websites they choose to visit and for complying with applicable law and each site's terms.
 
 ## Upstream
 
