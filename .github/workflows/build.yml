@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -61,3 +61,18 @@ jobs:
           name: apks
           path: AnantPlay-*.apk
           if-no-files-found: error
+
+      - name: Publish APKs to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-build-${{ github.run_number }}
+          name: AnantPlay — Android Build ${{ github.run_number }}
+          prerelease: true
+          body: |
+            Automated Android APK build from commit ${{ github.sha }}.
+            This repository currently uses a custom aapt2 APK builder and does not produce Android App Bundles (AAB). Signed Play releases remain tag-based in release.yml.
+          files: |
+            AnantPlay-*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
