@@ -57,6 +57,7 @@ jobs:
           done
 
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: apks
           path: AnantPlay-*.apk
